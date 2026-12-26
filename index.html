@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Echo AI for watch V0.2 正式版 APK 下载">
+  <title>Echo AI for watch · APK 下载</title>
+  <link rel="icon" type="image/png" href="./app-icon.png">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0b0b;
+      --surface-2: #141414;
+      --line: #2b2b2b;
+      --line-strong: #4d4d4d;
+      --text: #ffffff;
+      --body-text: #f2f2f2;
+      --muted: #bdbdbd;
+      --label: #9e9e9e;
+      --footer: #8a8a8a;
+      --focus: #ffffff;
+      --radius: 18px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color-scheme: dark;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 40px;
+      padding-top: max(28px, env(safe-area-inset-top));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      background:
+        radial-gradient(120% 58% at 50% 0%, #161616 0%, #000000 62%),
+        radial-gradient(90% 42% at 50% 100%, #0d0d0d 0%, #000000 70%),
+        #000000;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 0 4px;
+      text-align: center;
+    }
+
+    .app-icon {
+      display: block;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 15px;
+      background: #000000;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.12);
+      -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+      touch-action: manipulation;
+    }
+
+    .download-btn:active {
+      background: #000000;
+      color: #ffffff;
+      box-shadow: inset 0 0 0 2px #ffffff;
+      transform: scale(0.985);
+    }
+
+    .download-btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .meta {
+      margin: 11px 2px 0;
+      padding: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+      margin: 0;
+      padding: 5px 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .meta-row + .meta-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .meta-row dt {
+      flex: 0 0 auto;
+      margin-right: 8px;
+      color: var(--label);
+      font-weight: 600;
+    }
+
+    .meta-row dd {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+      color: var(--body-text);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.95em;
+      letter-spacing: 0;
+    }
+
+    .card {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .card h2 {
+      position: relative;
+      margin: 0;
+      padding-left: 12px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      overflow-wrap: anywhere;
+    }
+
+    .card h2::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.2em;
+      width: 4px;
+      height: 1em;
+      border-radius: 2px;
+      background: #ffffff;
+    }
+
+    .card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .tip {
+      border-left: 3px solid #f2f2f2;
+    }
+
+    .tip-warn {
+      border-left-color: #8a8a8a;
+    }
+
+    .tip-warn h2 {
+      color: var(--body-text);
+    }
+
+    .tip-warn h2::before {
+      background: #8a8a8a;
+    }
+
+    .pill {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 8px;
+      border: 1px solid #ffffff;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0;
+      vertical-align: 2px;
+    }
+
+    .changelog {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .changelog li {
+      position: relative;
+      margin: 0;
+      padding: 0 0 0 26px;
+      color: var(--body-text);
+      font-size: 13px;
+      line-height: 1.65;
+      counter-increment: step;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .changelog li + li {
+      margin-top: 10px;
+    }
+
+    .changelog li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      border: 1px solid #6b6b6b;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 16px;
+      text-align: center;
+    }
+
+    .link-card .hint {
+      margin-top: 6px;
+      font-size: 12.5px;
+    }
+
+    .url-box {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px dashed #666666;
+      border-radius: 12px;
+      background: #000000;
+      color: #f2f2f2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: left;
+      white-space: normal;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      -webkit-user-select: all;
+      user-select: all;
+      -webkit-touch-callout: default;
+    }
+
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 10px;
+      padding: 10px 16px;
+      border: 1px solid #8c8c8c;
+      border-radius: 14px;
+      background: var(--surface-2);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: rgba(255, 255, 255, 0.18);
+      touch-action: manipulation;
+    }
+
+    .copy-btn:active {
+      border-color: #ffffff;
+      background: #ffffff;
+      color: #000000;
+      transform: scale(0.985);
+    }
+
+    .copy-btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .copy-status {
+      margin: 8px 0 0;
+      color: #e5e5e5;
+      font-size: 12.5px;
+      line-height: 1.5;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-status:empty {
+      display: none;
+    }
+
+    .footer {
+      margin-top: 16px;
+      color: var(--footer);
+      font-size: 11.5px;
+      line-height: 1.5;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 240px) {
+      body {
+        padding: 20px 14px 28px;
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-right: max(14px, env(safe-area-inset-right));
+        padding-bottom: max(28px, env(safe-area-inset-bottom));
+        padding-left: max(14px, env(safe-area-inset-left));
+        font-size: 13px;
+      }
+
+      .app-icon {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 6px;
+        border-radius: 10px;
+      }
+
+      h1 {
+        font-size: 17px;
+        font-size: clamp(17px, 8vw, 20px);
+      }
+
+      .download-btn {
+        min-height: 50px;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        font-size: 17px;
+      }
+
+      .meta {
+        margin-top: 7px;
+      }
+
+      .meta-row {
+        padding: 4px 0;
+        font-size: 11.5px;
+      }
+
+      .meta-row dt {
+        margin-right: 6px;
+      }
+
+      .card {
+        margin-top: 10px;
+        padding: 11px;
+        border-radius: 14px;
+      }
+
+      .card h2 {
+        padding-left: 10px;
+        font-size: 13px;
+      }
+
+      .card h2::before {
+        width: 3px;
+      }
+
+      .card p {
+        margin-top: 6px;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .pill {
+        padding: 1px 6px;
+        font-size: 10px;
+      }
+
+      .changelog {
+        margin-top: 9px;
+      }
+
+      .changelog li {
+        padding-left: 23px;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .changelog li + li {
+        margin-top: 8px;
+      }
+
+      .changelog li::before {
+        top: 2px;
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+        line-height: 14px;
+      }
+
+      .url-box {
+        padding: 9px 10px;
+        font-size: 11px;
+      }
+
+      .copy-btn {
+        font-size: 14px;
+      }
+
+      .footer {
+        margin-top: 12px;
+        font-size: 10.5px;
+      }
+    }
+
+    @media (max-width: 219px) {
+      .meta-row {
+        display: block;
+        padding: 5px 0;
+      }
+
+      .meta-row dt {
+        margin: 0 0 1px;
+        font-size: 10.5px;
+        line-height: 1.4;
+      }
+    }
+
+    @media (min-width: 400px) {
+      body {
+        padding: 34px 24px 48px;
+        padding-top: max(34px, env(safe-area-inset-top));
+        padding-right: max(24px, env(safe-area-inset-right));
+        padding-bottom: max(48px, env(safe-area-inset-bottom));
+        padding-left: max(24px, env(safe-area-inset-left));
+        font-size: 15px;
+      }
+
+      .page {
+        max-width: 400px;
+      }
+
+      .app-icon {
+        width: 72px;
+        height: 72px;
+        margin-bottom: 12px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .download-btn {
+        min-height: 56px;
+        margin-top: 20px;
+        font-size: 19px;
+      }
+
+      .meta {
+        margin-top: 13px;
+      }
+
+      .meta-row {
+        font-size: 13px;
+      }
+
+      .card {
+        margin-top: 16px;
+        padding: 18px;
+      }
+
+      .card h2 {
+        font-size: 15px;
+      }
+
+      .card p {
+        font-size: 13.5px;
+      }
+
+      .changelog {
+        margin-top: 13px;
+      }
+
+      .changelog li {
+        padding-left: 28px;
+        font-size: 13.5px;
+      }
+
+      .changelog li + li {
+        margin-top: 12px;
+      }
+
+      .changelog li::before {
+        width: 20px;
+        height: 20px;
+        font-size: 11.5px;
+        line-height: 18px;
+      }
+
+      .url-box {
+        padding: 12px 14px;
+        font-size: 12.5px;
+      }
+
+      .copy-btn {
+        min-height: 50px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <img class="app-icon" src="./app-icon.png" width="64" height="64" alt="Echo AI for watch 应用图标">
+      <h1>Echo AI for watch</h1>
+    </header>
+
+    <a class="download-btn" href="./EchoAI-latest.apk" download>下载 APK</a>
+
+    <dl class="meta" aria-label="安装包信息">
+      <div class="meta-row">
+        <dt>版本</dt>
+        <dd>V0.2（versionCode 2）</dd>
+      </div>
+      <div class="meta-row">
+        <dt>大小</dt>
+        <dd>2.66 MB（2,719,302 字节）</dd>
+      </div>
+      <div class="meta-row">
+        <dt>包名</dt>
+        <dd class="mono">watch.zl.echo.compose</dd>
+      </div>
+    </dl>
+
+    <section class="card tip" aria-labelledby="install-title">
+      <h2 id="install-title">安装提示</h2>
+      <p>安装时如系统提示，需要允许当前浏览器或文件管理器“安装未知应用”。</p>
+    </section>
+
+    <section class="card" aria-labelledby="changelog-title">
+      <h2 id="changelog-title">更新日志 <span class="pill">V0.2</span></h2>
+      <ol class="changelog">
+        <li>修复上下文占比显示错误</li>
+        <li>根据错误报告修复表冠适配在缺少系统触觉组件机型上的崩溃</li>
+        <li>修复圆屏列表错位、黑屏与更新页显示异常，统一加载刷新排版</li>
+        <li>检查更新增加超时与异常兜底，避免卡在检查中</li>
+      </ol>
+    </section>
+
+    <section class="card tip tip-warn" aria-labelledby="fallback-title">
+      <h2 id="fallback-title">无法直接下载？</h2>
+      <p>如果手表浏览器无法直接下载 APK，请复制页面上的下载链接，在手机浏览器中打开并下载安装。</p>
+    </section>
+
+    <section class="card link-card" aria-labelledby="link-title">
+      <h2 id="link-title">下载链接</h2>
+      <p class="hint">长按下方链接可选中复制，然后粘贴到手机浏览器打开。</p>
+      <code class="url-box" id="downloadUrl" translate="no">EchoAI-latest.apk</code>
+      <noscript>
+        <p class="hint">当前未启用 JavaScript，无法自动显示完整链接；请直接点击上方“下载 APK”按钮下载。</p>
+      </noscript>
+      <button type="button" class="copy-btn" id="copyButton" hidden>复制链接</button>
+      <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">
+      <p>Echo AI for watch · Wear OS</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        var urlBox = document.getElementById("downloadUrl");
+        var copyButton = document.getElementById("copyButton");
+        var copyStatus = document.getElementById("copyStatus");
+        if (!urlBox || !copyButton) return;
+
+        var fullUrl;
+        try {
+          fullUrl = new URL("./EchoAI-latest.apk", window.location.href).href;
+        } catch (e) {
+          fullUrl = window.location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "") + "EchoAI-latest.apk";
+        }
+
+        urlBox.textContent = fullUrl;
+        copyButton.hidden = false;
+
+        function showStatus(message) {
+          if (copyStatus) copyStatus.textContent = message;
+        }
+
+        function legacyCopy() {
+          var selection = window.getSelection ? window.getSelection() : null;
+          try {
+            var range = document.createRange();
+            range.selectNodeContents(urlBox);
+            if (selection) {
+              selection.removeAllRanges();
+              selection.addRange(range);
+            }
+            var ok = document.execCommand("copy");
+            if (selection) selection.removeAllRanges();
+            return ok;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        copyButton.addEventListener("click", function () {
+          function done() {
+            showStatus("已复制下载链接，可粘贴到手机浏览器打开");
+          }
+          function failed() {
+            showStatus("复制失败，请长按上方链接手动复制");
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullUrl).then(done, function () {
+              if (legacyCopy()) done(); else failed();
+            });
+          } else if (legacyCopy()) {
+            done();
+          } else {
+            failed();
+          }
+        });
+      } catch (e) {
+        /* 脚本异常时保留纯 HTML 下载入口 */
+      }
+    })();
+  </script>
+</body>
+</html>
