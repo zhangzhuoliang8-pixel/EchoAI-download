@@ -148,7 +148,7 @@ git push -u origin main
 
 当前线上已有一个指向同一正式签名 APK 的备用下载地址：
 
-`https://echoai1.xyz/api/echo/download/apk/1798205158559-u1s86ui7x.apk`
+`https://echoai1.xyz/api/echo/download/apk/1798301111687-49fnc738k.apk`
 
 该地址**没有**写进 `index.html`：默认主按钮始终使用同源 `./EchoAI-latest.apk`，页面不引用任何外部域名。只有同源 APK 无法下载的极端情况下，才需要人工使用此备用地址。
 
