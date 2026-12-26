@@ -19,11 +19,11 @@
 | 项目 | 内容 |
 | --- | --- |
 | 应用名 | Echo AI for watch |
-| 版本 | V0.2（versionCode 2） |
+| 版本 | V0.3（versionCode 3） |
 | 包名 | watch.zl.echo.compose |
 | APK 文件 | `EchoAI-latest.apk` |
-| 文件大小 | 2,719,302 字节（约 2.66 MB） |
-| SHA-256 | `10830D017EFCC72F73869F61C7C61CE228A2946E055F8226026C85E823CFA8C1` |
+| 文件大小 | 2,656,782 字节（约 2.53 MiB） |
+| SHA-256 | `71A54FB8F823D9CCFB2BB0F5A75525E20201D6619CE5A48101A9AD264D70BDAE` |
 
 ## 一、作为独立 GitHub 仓库上传
 
@@ -80,7 +80,7 @@ git push -u origin main
 部署后，`_headers` 会对 `https://<项目名>.pages.dev/EchoAI-latest.apk` 生效：
 
 - `Content-Type: application/vnd.android.package-archive`
-- `Content-Disposition: attachment; filename="EchoAI-0.2-release.apk"`
+- `Content-Disposition: attachment; filename="EchoAI-0.3-release.apk"`
 - `Cache-Control: public, max-age=3600`
 - `X-Content-Type-Options: nosniff`
 
@@ -173,7 +173,7 @@ python -m http.server 8787
    (Get-FileHash -LiteralPath .\EchoAI-latest.apk -Algorithm SHA256).Hash
    ```
 
-   预期大小 `2719302` 字节，SHA-256 为 `10830D017EFCC72F73869F61C7C61CE228A2946E055F8226026C85E823CFA8C1`。
+   预期大小 `2656782` 字节，SHA-256 为 `71A54FB8F823D9CCFB2BB0F5A75525E20201D6619CE5A48101A9AD264D70BDAE`。
 
 注意：`python -m http.server` 不会读取 `_headers`，响应头只在 Cloudflare Pages 部署后生效。
 
