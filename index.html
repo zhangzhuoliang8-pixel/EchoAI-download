@@ -289,6 +289,13 @@
       text-align: center;
     }
 
+    .changelog-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--label);
+    }
+
     .link-card .hint {
       margin-top: 6px;
       font-size: 12.5px;
@@ -618,6 +625,7 @@
         <li>优化历史对话存储，历史对话多了也不容易卡</li>
         <li>修复部分手表登录状态保存异常和安装权限判断问题</li>
       </ol>
+      <p class="changelog-note">已知问题：应用冷启动阶段存在短暂帧率波动，首屏加载完成后即恢复正常，不影响后续功能使用，后续版本将持续优化启动性能。</p>
     </section>
 
     <section class="card tip tip-warn" aria-labelledby="fallback-title">
